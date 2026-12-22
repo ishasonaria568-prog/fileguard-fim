@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}FileGuard FIM{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="fg-shell">
+    <aside class="fg-sidebar">
+      <div class="fg-brand">
+        <span class="fg-brand-mark">FileGuard FIM</span>
+      </div>
+      <nav class="fg-nav" aria-label="Primary navigation">
+        <a href="/" class="fg-nav-link {% if active_page == 'dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="/inventory" class="fg-nav-link {% if active_page == 'inventory' %}active{% endif %}">Inventory</a>
+        <a href="/events" class="fg-nav-link {% if active_page == 'events' %}active{% endif %}">Events</a>
+        <a href="/alerts" class="fg-nav-link {% if active_page == 'alerts' %}active{% endif %}">Alerts</a>
+        <a href="/settings" class="fg-nav-link {% if active_page == 'settings' %}active{% endif %}">Settings</a>
+      </nav>
+      <div class="fg-sidebar-footer">
+        <div class="fg-attribution">Developed by Isha Sonaria</div>
+        <div class="fg-copy">&copy; 2026 All Rights Reserved</div>
+      </div>
+    </aside>
+
+    <div class="fg-main">
+      <header class="fg-topbar">
+        <div class="fg-breadcrumb">{% block breadcrumb %}FileGuard FIM / Overview{% endblock %}</div>
+        <div class="fg-topbar-actions">
+          <button id="fg-run-scan-btn" class="fg-btn fg-btn-primary" type="button">Run Reconciliation Scan</button>
+        </div>
+      </header>
+      <main class="fg-content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  <div id="fg-toast" class="fg-toast" role="status" aria-live="polite"></div>
+  <script>
+    window.FG = {
+      escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      },
+      shortHash(h) {
+        if (!h) return '—';
+        return String(h).slice(0, 12) + '…';
+      },
+      formatBytes(bytes) {
+        const n = Number(bytes || 0);
+        if (n < 1024) return n + ' B';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+        return (n / (1024 * 1024)).toFixed(2) + ' MB';
+      },
+      formatTime(iso) {
+        if (!iso) return '—';
+        try { return new Date(iso).toLocaleString(); } catch { return iso; }
+      },
+      toast(message, isError = false) {
+        const el = document.getElementById('fg-toast');
+        el.textContent = message;
+        el.className = 'fg-toast visible' + (isError ? ' error' : '');
+        clearTimeout(window._fgToastTimer);
+        window._fgToastTimer = setTimeout(() => { el.className = 'fg-toast'; }, 3500);
+      }
+    };
+    document.getElementById('fg-run-scan-btn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      btn.textContent = 'Scanning…';
+      try {
+        const res = await fetch('/api/scan', { method: 'POST' });
+        const data = await res.json();
+        window.FG.toast(`Scan ${data.status}: ${data.files_scanned ?? 0} files, ${data.events_detected ?? 0} changes.`);
+        if (typeof window.onFileGuardScanDone === 'function') window.onFileGuardScanDone();
+      } catch (err) {
+        window.FG.toast('Failed to run reconciliation scan.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run Reconciliation Scan';
+      }
+    });
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

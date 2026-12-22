@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Events — FileGuard FIM{% endblock %}
+{% block breadcrumb %}FileGuard FIM / Integrity Events{% endblock %}
+{% block content %}
+<section class="fg-card">
+  <div class="fg-toolbar">
+    <input id="evt-search" type="search" class="fg-input" placeholder="Search file, path, or event ID…" />
+    <select id="evt-type" class="fg-select">
+      <option value="ALL">All Event Types</option>
+      <option value="CREATED">Created</option>
+      <option value="MODIFIED">Modified</option>
+      <option value="DELETED">Deleted</option>
+      <option value="RENAMED">Renamed</option>
+      <option value="PERMISSION_CHANGED">Permission Changed</option>
+      <option value="DIRECTORY_CREATED">Directory Created</option>
+      <option value="DIRECTORY_DELETED">Directory Deleted</option>
+      <option value="BASELINE_CREATED">Baseline Created</option>
+      <option value="SCAN_COMPLETED">Scan Completed</option>
+    </select>
+    <select id="evt-source" class="fg-select">
+      <option value="ALL">All Sources</option>
+      <option value="WATCHDOG">Watchdog</option>
+      <option value="RECONCILIATION">Reconciliation</option>
+      <option value="RECOVERY_SCAN">Recovery Scan</option>
+      <option value="MANUAL_SCAN">Manual Scan</option>
+      <option value="SYSTEM">System</option>
+    </select>
+  </div>
+  <div class="fg-table-scroll">
+    <table class="fg-table">
+      <thead>
+        <tr><th>Event ID</th><th>Type</th><th>File</th><th>Previous SHA-256</th><th>Current SHA-256</th><th>Source</th><th>Timestamp</th></tr>
+      </thead>
+      <tbody id="evt-body"><tr><td colspan="7" class="fg-empty">Loading events…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="fg-pagination" id="evt-pagination"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/events.js') }}"></script>{% endblock %}

@@ -1,0 +1,6 @@
+{
+  "name": "FileGuard FIM",
+  "description": "Cross-platform standalone File Integrity Monitoring system with real-time filesystem detection, SHA-256 baseline verification, reconciliation scanning, alert management, and downloadable Python package.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

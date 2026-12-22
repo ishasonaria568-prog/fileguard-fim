@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — FileGuard FIM{% endblock %}
+{% block breadcrumb %}FileGuard FIM / Dashboard{% endblock %}
+{% block content %}
+<div class="fg-kpi-grid" id="kpi-grid">
+  <div class="fg-card fg-kpi"><div class="fg-kpi-label">Monitored Files</div><div class="fg-kpi-value tabular" id="kpi-files">0</div></div>
+  <div class="fg-card fg-kpi"><div class="fg-kpi-label">Total Events</div><div class="fg-kpi-value tabular" id="kpi-events">0</div></div>
+  <div class="fg-card fg-kpi"><div class="fg-kpi-label">Open Alerts</div><div class="fg-kpi-value tabular" id="kpi-open-alerts">0</div></div>
+  <div class="fg-card fg-kpi"><div class="fg-kpi-label">Critical Alerts</div><div class="fg-kpi-value tabular fg-critical" id="kpi-critical">0</div></div>
+</div>
+
+<div class="fg-kpi-grid fg-kpi-secondary">
+  <div class="fg-card fg-kpi"><div class="fg-kpi-label">Created</div><div class="fg-kpi-value tabular" id="kpi-created">0</div></div>
+  <div class="fg-card fg-kpi"><div class="fg-kpi-label">Modified</div><div class="fg-kpi-value tabular" id="kpi-modified">0</div></div>
+  <div class="fg-card fg-kpi"><div class="fg-kpi-label">Deleted</div><div class="fg-kpi-value tabular" id="kpi-deleted">0</div></div>
+  <div class="fg-card fg-kpi"><div class="fg-kpi-label">Monitor Status</div><div class="fg-kpi-status" id="kpi-status">Checking…</div></div>
+</div>
+
+<div class="fg-two-col">
+  <section class="fg-card">
+    <h2 class="fg-section-title">Alert Severity Distribution</h2>
+    <div class="fg-chart-wrap"><canvas id="severityChart"></canvas></div>
+  </section>
+  <section class="fg-card">
+    <h2 class="fg-section-title">Recent Scan Health</h2>
+    <table class="fg-table">
+      <thead><tr><th>Type</th><th>Status</th><th>Files</th><th>Changes</th><th>Finished</th></tr></thead>
+      <tbody id="recent-scans-body"><tr><td colspan="5" class="fg-empty">Loading scan history…</td></tr></tbody>
+    </table>
+  </section>
+</div>
+
+<section class="fg-card fg-mt">
+  <h2 class="fg-section-title">Recent File Activity</h2>
+  <div class="fg-table-scroll">
+    <table class="fg-table">
+      <thead><tr><th>Timestamp</th><th>Type</th><th>File</th><th>Source</th><th>SHA-256</th></tr></thead>
+      <tbody id="recent-events-body"><tr><td colspan="5" class="fg-empty">Loading recent activity…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

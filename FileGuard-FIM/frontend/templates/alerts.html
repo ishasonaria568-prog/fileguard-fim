@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Alerts — FileGuard FIM{% endblock %}
+{% block breadcrumb %}FileGuard FIM / Security Alerts{% endblock %}
+{% block content %}
+<section class="fg-card">
+  <div class="fg-toolbar">
+    <input id="alt-search" type="search" class="fg-input" placeholder="Search title, path, or alert ID…" />
+    <select id="alt-severity" class="fg-select">
+      <option value="ALL">All Severities</option>
+      <option value="CRITICAL">Critical</option>
+      <option value="HIGH">High</option>
+      <option value="MEDIUM">Medium</option>
+      <option value="LOW">Low</option>
+      <option value="INFO">Info</option>
+    </select>
+    <select id="alt-status" class="fg-select">
+      <option value="ALL">All Statuses</option>
+      <option value="OPEN">Open</option>
+      <option value="ACKNOWLEDGED">Acknowledged</option>
+      <option value="RESOLVED">Resolved</option>
+    </select>
+  </div>
+  <div class="fg-table-scroll">
+    <table class="fg-table">
+      <thead>
+        <tr><th>Alert ID</th><th>Severity</th><th>Title</th><th>Path</th><th>Timestamp</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="alt-body"><tr><td colspan="7" class="fg-empty">Loading alerts…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="fg-pagination" id="alt-pagination"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Settings — FileGuard FIM{% endblock %}
+{% block breadcrumb %}FileGuard FIM / Settings{% endblock %}
+{% block content %}
+<section class="fg-card">
+  <h2 class="fg-section-title">Monitored Paths</h2>
+  <form id="add-path-form" class="fg-toolbar">
+    <input id="new-path-input" class="fg-input" type="text" placeholder="Enter absolute directory or file path…" required />
+    <input id="new-path-label" class="fg-input" type="text" placeholder="Optional label" />
+    <button class="fg-btn fg-btn-primary" type="submit">Add Path</button>
+  </form>
+  <table class="fg-table">
+    <thead><tr><th>Label</th><th>Path</th><th>Enabled</th><th>Actions</th></tr></thead>
+    <tbody id="paths-body"><tr><td colspan="4" class="fg-empty">No monitored paths configured yet.</td></tr></tbody>
+  </table>
+</section>
+
+<section class="fg-card fg-mt">
+  <h2 class="fg-section-title">Scanning, Exclusions, Notifications &amp; Retention</h2>
+  <form id="settings-form" class="fg-form-grid">
+    <label class="fg-field">
+      <span>Reconciliation Interval (seconds)</span>
+      <input id="set-interval" class="fg-input" type="number" min="10" max="86400" />
+    </label>
+    <label class="fg-field">
+      <span>Database Retention (days)</span>
+      <input id="set-retention" class="fg-input" type="number" min="1" max="3650" />
+    </label>
+    <label class="fg-field">
+      <span>Alert Deduplication Window (seconds)</span>
+      <input id="set-dedup" class="fg-input" type="number" min="0" max="3600" />
+    </label>
+    <label class="fg-field">
+      <span>Minimum Desktop Notification Severity</span>
+      <select id="set-min-sev" class="fg-select">
+        <option value="LOW">Low</option>
+        <option value="MEDIUM">Medium</option>
+        <option value="HIGH">High</option>
+        <option value="CRITICAL">Critical</option>
+      </select>
+    </label>
+    <label class="fg-field fg-col-span-2">
+      <span>Excluded File Patterns (comma-separated)</span>
+      <input id="set-patterns" class="fg-input mono" type="text" />
+    </label>
+    <label class="fg-field fg-col-span-2">
+      <span>Excluded Directories (comma-separated)</span>
+      <input id="set-dirs" class="fg-input mono" type="text" />
+    </label>
+    <label class="fg-checkbox"><input id="set-desktop-notif" type="checkbox" /> Enable OS Desktop Notifications</label>
+    <label class="fg-checkbox"><input id="set-sound-notif" type="checkbox" /> Enable Sound Notification</label>
+    <div class="fg-col-span-2 fg-actions-row">
+      <button class="fg-btn fg-btn-primary" type="submit">Save Configuration</button>
+      <button id="backup-db-btn" class="fg-btn" type="button">Backup SQLite Database</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/settings.js') }}"></script>{% endblock %}

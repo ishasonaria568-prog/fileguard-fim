@@ -1,0 +1,134 @@
+{
+  "app": {
+    "name": "FileGuard FIM",
+    "version": "1.0.0",
+    "host": "127.0.0.1",
+    "port": 5000,
+    "debug": false,
+    "environment": "production",
+    "retention_days": 90,
+    "first_run_completed": false
+  },
+  "monitoring": {
+    "monitored_paths": [],
+    "excluded_patterns": [
+      "*.tmp",
+      "*.swp",
+      "*.swx",
+      "*.part",
+      "*.crdownload",
+      "*~",
+      ".DS_Store",
+      "Thumbs.db",
+      "__pycache__/*",
+      "*.pyc",
+      "*.db-wal",
+      "*.db-shm"
+    ],
+    "excluded_directories": [
+      "data",
+      "logs",
+      ".git",
+      "__pycache__",
+      "venv",
+      ".venv",
+      "node_modules"
+    ],
+    "follow_symlinks": false,
+    "hash_algorithm": "sha256",
+    "chunk_size_bytes": 65536,
+    "stable_hash_delay_ms": 200,
+    "stable_hash_retries": 3,
+    "event_debounce_ms": 350,
+    "rename_correlation_window_ms": 1500,
+    "max_file_size_mb": 512,
+    "reconciliation_interval_seconds": 60,
+    "enable_realtime_watchdog": true,
+    "enable_periodic_reconciliation": true
+  },
+  "alerts": {
+    "dedup_window_seconds": 30,
+    "rules": [
+      {
+        "id": "rule-critical-protected",
+        "name": "Critical Protected File Change",
+        "enabled": true,
+        "event_types": ["MODIFIED", "DELETED", "RENAMED", "PERMISSION_CHANGED"],
+        "path_patterns": ["*shadow*", "*passwd*", "*sudoers*", "*id_rsa*", "*authorized_keys*", "*.env", "*secrets*", "*security*", "*auth*"],
+        "severity": "CRITICAL",
+        "description": "Integrity change detected on a sensitive or explicitly protected file."
+      },
+      {
+        "id": "rule-high-config-delete",
+        "name": "Protected Configuration Deletion",
+        "enabled": true,
+        "event_types": ["DELETED"],
+        "path_patterns": ["*.conf", "*.cfg", "*.ini", "*.yaml", "*.yml", "*.json", "*.toml", "*.xml", "*.env"],
+        "severity": "HIGH",
+        "description": "A monitored configuration file was deleted."
+      },
+      {
+        "id": "rule-high-exec-change",
+        "name": "Executable or Script Modification",
+        "enabled": true,
+        "event_types": ["MODIFIED", "RENAMED", "PERMISSION_CHANGED"],
+        "path_patterns": ["*.sh", "*.ps1", "*.bat", "*.exe", "*.dll", "*.so", "*.py", "*.js", "*.ts"],
+        "severity": "HIGH",
+        "description": "An executable, library, or script file changed integrity or permissions."
+      },
+      {
+        "id": "rule-medium-config-mod",
+        "name": "Configuration File Modification",
+        "enabled": true,
+        "event_types": ["MODIFIED", "RENAMED", "PERMISSION_CHANGED"],
+        "path_patterns": ["*.conf", "*.cfg", "*.ini", "*.yaml", "*.yml", "*.json", "*.toml", "*.xml"],
+        "severity": "MEDIUM",
+        "description": "A monitored configuration file was modified or renamed."
+      },
+      {
+        "id": "rule-medium-default-mod",
+        "name": "Monitored File Modification",
+        "enabled": true,
+        "event_types": ["MODIFIED", "DELETED", "RENAMED", "PERMISSION_CHANGED"],
+        "path_patterns": ["*"],
+        "severity": "MEDIUM",
+        "description": "A monitored file diverged from its baseline state."
+      },
+      {
+        "id": "rule-low-created",
+        "name": "New File Created",
+        "enabled": true,
+        "event_types": ["CREATED", "DIRECTORY_CREATED"],
+        "path_patterns": ["*"],
+        "severity": "LOW",
+        "description": "A new file or directory appeared inside a monitored path."
+      },
+      {
+        "id": "rule-low-dir-deleted",
+        "name": "Directory Deleted",
+        "enabled": true,
+        "event_types": ["DIRECTORY_DELETED"],
+        "path_patterns": ["*"],
+        "severity": "LOW",
+        "description": "A monitored directory was removed."
+      }
+    ]
+  },
+  "notifications": {
+    "dashboard_enabled": true,
+    "desktop_enabled": false,
+    "sound_enabled": false,
+    "min_severity": "MEDIUM"
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/fileguard.log",
+    "max_bytes": 5242880,
+    "backup_count": 5
+  },
+  "database": {
+    "path": "data/fileguard.db",
+    "wal_mode": true,
+    "backup_dir": "data/backups"
+  }
+}

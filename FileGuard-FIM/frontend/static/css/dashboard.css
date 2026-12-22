@@ -1,0 +1,66 @@
+.fg-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+.fg-mt { margin-top: 20px; }
+.fg-section-title { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--text); }
+
+.fg-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.fg-kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.fg-kpi-value { font-size: 28px; font-weight: 700; font-family: var(--font-mono); }
+.fg-kpi-status { font-size: 16px; font-weight: 600; padding-top: 6px; }
+.fg-critical { color: var(--danger); }
+.fg-high { color: #fb923c; }
+.fg-medium { color: var(--warn); }
+.fg-low { color: var(--accent); }
+.fg-ok { color: var(--ok); }
+
+.fg-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.fg-chart-wrap { position: relative; height: 220px; }
+
+.fg-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.fg-toolbar .fg-input { flex: 1; min-width: 200px; }
+
+.fg-table-scroll { overflow-x: auto; }
+.fg-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fg-table th {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.fg-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(31, 45, 71, 0.7);
+  vertical-align: middle;
+}
+.fg-table tr:hover td { background: var(--surface-hover); }
+.fg-empty { text-align: center; color: var(--text-muted); padding: 28px !important; }
+.fg-path-cell { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.fg-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 14px; font-size: 13px; color: var(--text-muted); }
+
+.fg-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.fg-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text-muted); }
+.fg-col-span-2 { grid-column: span 2; }
+.fg-checkbox { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); }
+.fg-actions-row { display: flex; gap: 10px; margin-top: 8px; }
+
+@media (max-width: 1024px) {
+  .fg-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fg-two-col, .fg-form-grid { grid-template-columns: 1fr; }
+  .fg-col-span-2 { grid-column: span 1; }
+}

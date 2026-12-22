@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Inventory — FileGuard FIM{% endblock %}
+{% block breadcrumb %}FileGuard FIM / File Inventory{% endblock %}
+{% block content %}
+<section class="fg-card">
+  <div class="fg-toolbar">
+    <input id="inv-search" type="search" class="fg-input" placeholder="Search filename, path, or SHA-256…" />
+    <select id="inv-status" class="fg-select">
+      <option value="ALL">All Statuses</option>
+      <option value="MATCH">Matches Baseline</option>
+      <option value="MODIFIED">Modified</option>
+      <option value="NEW">New</option>
+      <option value="PERMISSION_CHANGED">Permission Changed</option>
+    </select>
+    <select id="inv-sort" class="fg-select">
+      <option value="name:asc">Name (A–Z)</option>
+      <option value="size:desc">Size (Largest)</option>
+      <option value="modified_at:desc">Modified (Newest)</option>
+      <option value="last_scanned_at:desc">Last Scanned</option>
+    </select>
+  </div>
+  <div class="fg-table-scroll">
+    <table class="fg-table">
+      <thead>
+        <tr><th>Name</th><th>Path</th><th>Type</th><th>Size</th><th>SHA-256</th><th>Baseline</th><th>Modified</th><th>Action</th></tr>
+      </thead>
+      <tbody id="inv-body"><tr><td colspan="8" class="fg-empty">Loading inventory…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="fg-pagination" id="inv-pagination"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/inventory.js') }}"></script>{% endblock %}
