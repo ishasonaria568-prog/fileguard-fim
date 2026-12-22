@@ -1,96 +1,64 @@
-# 🛡️ FileGuard FIM
-
-### Cross-Platform File Integrity Monitoring System
-
-**Monitor File Integrity. Detect Changes. Stay Informed.**
+🛡️ FileGuard FIM
+Cross-Platform File Integrity Monitoring System
+Monitor File Integrity. Detect Changes. Stay Informed.
 
 FileGuard FIM is a lightweight, standalone, local-first File Integrity Monitoring (FIM) system developed using Python. It monitors selected files and directories, detects filesystem changes, verifies integrity using SHA-256 hashing, and generates security alerts through a local web dashboard.
 
-Inspired by the File Integrity Monitoring capabilities of Wazuh, FileGuard aims to provide a simpler monitoring solution without requiring complex infrastructure.
-
+Inspired by the file integrity monitoring capabilities of Wazuh, FileGuard aims to provide a simpler monitoring solution without requiring complex infrastructure.
 <p align="center">
-
-  **Developed by Isha Sonaria**
-
-</p>
-
----
-
-## 📌 Project Overview
-
+  <strong>Developed by Isha Sonaria</strong>
+</p>📌 Project Overview
 FileGuard FIM provides endpoint-level filesystem monitoring for Windows and Kali Linux.
 
-It combines real-time filesystem event monitoring, cryptographic hash verification, baseline management and periodic reconciliation to help identify unexpected file changes.
+It combines real-time filesystem event monitoring, cryptographic hash verification, baseline management, and periodic reconciliation to help identify unexpected file changes.
 
 The application includes five primary modules:
-
 - Dashboard
 - Inventory
 - Events
 - Alerts
 - Settings
-
-All monitoring records are stored locally using SQLite.
-
-## ✨ Key Features
-
-### 🔍 File Integrity Monitoring
+Monitoring records are stored locally using SQLite.
+✨ Key Features
+🔍 File Integrity Monitoring
 - Real-time filesystem monitoring using Watchdog.
-- File creation detection.
-- File modification detection.
-- File deletion detection.
+- File creation, modification, and deletion detection.
 - File rename and movement correlation.
 - Directory activity monitoring.
-
-### 🔐 Integrity Verification
+🔐 Integrity Verification
 - SHA-256 file hashing.
-- Trusted baseline creation.
-- Baseline comparison.
+- Trusted baseline creation and comparison.
 - Current file inventory.
 - Authorized baseline updates.
 - Chunk-based hashing for large files.
-
-### 📊 Periodic Reconciliation
+📊 Periodic Reconciliation
 - Independent filesystem scanning.
-- Detection of missed filesystem notifications.
-- Inventory reconciliation.
-- Recovery scanning.
+- Detection of changes that may have been missed by filesystem notifications.
+- Inventory reconciliation and recovery scanning.
 - Configurable scan intervals.
-
-### 🚨 Security Alert System
+🚨 Security Alert System
 - Automatic alert generation.
 - Configurable severity rules.
-- Critical, High, Medium, Low and Info alerts.
-- Alert acknowledgement.
-- Alert resolution.
-- Alert history.
-- Duplicate notification suppression.
-
-### 🖥️ Local Web Dashboard
-- Security overview.
-- File inventory.
-- Event history.
+- Critical, High, Medium, Low, and Info alert levels.
+- Alert acknowledgement and resolution.
+- Alert history and duplicate-notification suppression.
+🖥️ Local Web Dashboard
+- Security overview and activity statistics.
+- File inventory and integrity information.
+- Filesystem event history.
 - Alert management.
 - Monitoring configuration.
-- Activity statistics.
-
-### 🔔 Notifications
+🔔 Notifications
 - Dashboard alerts.
 - Windows desktop notifications.
 - Linux desktop notifications.
 - Optional sound notifications.
-
-### 🌐 Cross-Platform Support
-- Windows 10 and Windows 11.
+🌐 Platform Support
+- Windows 10 / Windows 11.
 - Kali Linux.
+Platform support should be validated against the specific OS version and environment. See the testing section before treating a deployment as production-ready.
 
----
-
-## 🏗️ Architecture
-
-FileGuard FIM uses a modular architecture:
-
-```text
+🏗️ Architecture
           Monitored Directories
                    |
                    v
@@ -111,241 +79,186 @@ FileGuard FIM uses a modular architecture:
              +-----+-----+
                    |
                    v
-             Alert Engine
+              Alert Engine
                    |
                    v
              SQLite Database
                    |
                    v
-             Flask Backend
+              Flask Backend
                    |
                    v
-             Web Dashboard
-```
+              Web Dashboard
+Technology Stack
+Component	Technology
+Programming Language	Python
+Backend Framework	Flask
+Frontend	HTML5, CSS3, JavaScript
+Filesystem Monitoring	Watchdog
+Hashing Algorithm	SHA-256
+Database	SQLite
+ORM	SQLAlchemy
+Testing	pytest
+📁 Repository Layout
+The Git repository contains an outer project folder and the Python application inside FileGuard-FIM/.
+fileguard-fim/
+├── FileGuard-FIM/
+│   ├── app.py
+│   ├── config.json
+│   ├── requirements.txt
+│   ├── backend/
+│   ├── core/
+│   ├── database/
+│   ├── frontend/
+│   ├── services/
+│   ├── tests/
+│   ├── scripts/
+│   │   ├── install_linux.sh
+│   │   ├── start_linux.sh
+│   │   ├── install_windows.ps1
+│   │   └── start_windows.ps1
+│   ├── data/
+│   ├── logs/
+│   └── README.md
+└── README.md
+Important: Run the Python application commands from the inner FileGuard-FIM directory, not from the outer fileguard-fim directory.
+⚙️ Installation and Setup
+1. Clone the Repository
+Run this command on either Windows or Kali Linux:
+git clone https://github.com/ishasonaria568-prog/fileguard-fim.git
+Enter the Python application directory:
 
-### Technology Stack
-
-| Component | Technology |
-|---|---|
-| Programming Language | Python |
-| Backend Framework | Flask |
-| Frontend | HTML5, CSS3, JavaScript |
-| Filesystem Monitoring | Watchdog |
-| Hashing Algorithm | SHA-256 |
-| Database | SQLite |
-| ORM | SQLAlchemy |
-| Data Visualization | Chart.js |
-| Testing | pytest |
-
----
-
-## 📸 Dashboard Preview
-
-Add genuine screenshots of your running application here.
-
-Recommended screenshots:
-
-| Screenshot | Description |
-|---|---|
-| Dashboard | Monitoring overview and statistics |
-| Inventory | Monitored files and SHA-256 hashes |
-| Events | Filesystem activity history |
-| Alerts | Generated security alerts |
-| Settings | Monitoring paths and configuration |
-
-
-## ⚙️ Installation
-
-### Windows 10 / 11
-
-**Prerequisites:**
-- Python 3.12 or 3.13.
+Windows PowerShell
+cd fileguard-fim\FileGuard-FIM
+Kali Linux
+cd fileguard-fim/FileGuard-FIM
+All remaining commands in the relevant operating-system section assume that your terminal is inside this directory.
+🪟 Windows 10 / 11
+Prerequisites
+- Windows 10 or Windows 11.
+- Python 3.13 recommended.
 - PowerShell.
+Step 1 — Confirm Python
+py -3.13 --version
+If Python 3.13 is not installed, install it and ensure the Python launcher (py) is available.
+Step 2 — Create a virtual environment
+py -3.13 -m venv venv
+Step 3 — Upgrade pip
+.\venv\Scripts\python.exe -m pip install --upgrade pip
+Step 4 — Install dependencies
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+Step 5 — Create application data directories
+New-Item -ItemType Directory -Force -Path data, logs
+Step 6 — Initialize the SQLite database
+.\venv\Scripts\python.exe -c "from pathlib import Path; from services.startup import bootstrap_application; ctx = bootstrap_application(Path('.'), Path('config.json'), auto_start_monitor=False); ctx.shutdown(); print('Database initialized successfully.')"
+Step 7 — Start FileGuard FIM
+.\venv\Scripts\python.exe .\app.py
+Keep this PowerShell window open while monitoring is running.
 
-Clone the repository:
+To stop the application, press Ctrl + C in the terminal running FileGuard.
+The commands above use the Python 3.13 virtual environment directly. This avoids accidentally creating the environment with a different Python installation when multiple Python versions are present.
 
-```powershell
-git clone https://github.com/ishasonaria568-prog/fileguard-fim.git
-```
-
-Navigate into the project:
-
-```powershell
-cd fileguard-fim
-```
-
-Run the installer:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\install_windows.ps1
-```
-
-Start FileGuard:
-
-```powershell
-.\scripts\start_windows.ps1
-```
-
-### Kali Linux
-
-**Prerequisites:**
-- Python 3.12 or 3.13.
+🐉 Kali Linux
+Prerequisites
+- Kali Linux.
+- Python 3 and venv support.
 - Bash.
-
-Clone the repository:
-
-```bash
-git clone https://github.com/ishasonaria568-prog/fileguard-fim.git
-```
-
-Navigate into the project:
-
-```bash
-cd fileguard-fim
-```
-
-Make the scripts executable:
-
-```bash
+Step 1 — Make the scripts executable
+Run from the inner FileGuard-FIM directory:
 chmod +x scripts/install_linux.sh scripts/start_linux.sh
-```
-
-Install dependencies:
-
-```bash
+Step 2 — Install FileGuard FIM
 ./scripts/install_linux.sh
-```
-
-Start the application:
-
-```bash
+The installer creates the virtual environment, installs the Python dependencies, and initializes the local SQLite database.
+Step 3 — Start FileGuard FIM
 ./scripts/start_linux.sh
-```
+Keep the terminal open while monitoring is running.
 
-### Access Dashboard
-
-Open your browser:
-
-```text
+To stop the application, press Ctrl + C.
+🌐 Access the Dashboard
+Once the application has started, open this address in your browser:
 http://127.0.0.1:5000
-```
-
----
-
-## 🛠️ Initial Configuration
-
+The dashboard is intended for local access on the machine running FileGuard FIM.
+🛠️ Initial Configuration
 After starting FileGuard:
-
 1. Open the web dashboard.
 2. Navigate to Settings.
-3. Add the directories you want to monitor.
-4. Configure excluded files and directories.
-5. Configure the reconciliation interval.
-6. Configure alert rules.
-7. Enable your preferred notification settings.
-8. Run the initial reconciliation scan.
+3. Add the specific files or directories you want to monitor.
+4. Configure excluded files and directories, if required.
+5. Set the reconciliation interval.
+6. Review the alert rules.
+7. Configure your preferred notification settings.
+8. Run the initial scan or reconciliation, if available in the dashboard.
+Important: Start with a dedicated test directory. Avoid monitoring the entire C:\ drive or the whole Linux filesystem during initial testing. Broad monitoring can create a large amount of activity and may encounter protected paths or permission errors.
+Example test directory
+Windows PowerShell
+New-Item -ItemType Directory -Force C:\FileGuard-Test
+Add C:\FileGuard-Test in the dashboard Settings before testing file changes.
 
-**Note:** Monitor only explicitly selected directories. Avoid monitoring the entire operating system root during initial testing.
+Kali Linux
+mkdir -p ~/FileGuard-Test
+Add the full path shown by realpath ~/FileGuard-Test in dashboard Settings.
+🧪 Verify File Monitoring
+Keep FileGuard running and make sure your test directory has been added to the monitored paths.
+Windows PowerShell
+Create a file:
+Set-Content C:\FileGuard-Test\test.txt "Original content"
+Modify the file:
+Add-Content C:\FileGuard-Test\test.txt "Modified content"
+Delete the file:
+Remove-Item C:\FileGuard-Test\test.txt
+Kali Linux
+Create a file:
+echo "Original content" > ~/FileGuard-Test/test.txt
+Modify the file:
+echo "Modified content" >> ~/FileGuard-Test/test.txt
+Delete the file:
+rm ~/FileGuard-Test/test.txt
+Check the Events, Inventory, and Alerts sections of the dashboard for the resulting activity.
 
----
+A successful application startup does not, by itself, prove that every filesystem event is detected. Perform these create, modify, and delete checks on each operating system you use.
+📂 Dashboard Modules
+Module	Function
+Dashboard	Monitoring overview and activity statistics
+Inventory	File metadata and integrity information
+Events	Detected filesystem activity
+Alerts	Security notifications and alert management
+Settings	Monitoring paths and application configuration
+🚨 Alert Severity Levels
+Severity	General meaning
+CRITICAL	A change matched a configured critical rule
+HIGH	A change matched a configured high-priority rule
+MEDIUM	A change matched a configured medium-priority rule
+LOW	A change matched a configured low-priority rule
+INFO	Informational monitoring or scan status
+Actual severity depends on the application's configured rules and monitored paths. A file modification is not automatically evidence of malicious activity.
+🧰 Running Tests
+Run the test suite from the inner FileGuard-FIM directory.
 
-## 📂 Dashboard Modules
+Windows PowerShell
+.\venv\Scripts\python.exe -m pytest -v
+Kali Linux
+.venv/bin/python -m pytest -v
+The project test suite covers components such as hashing, filesystem monitoring, scanning, baseline management, event processing, reconciliation, alert generation, and API functionality.
 
-| Module | Function |
-|---|---|
-| Dashboard | Monitoring overview and activity statistics |
-| Inventory | File metadata and integrity information |
-| Events | Detected filesystem changes |
-| Alerts | Security notifications and alert management |
-| Settings | Monitoring and application configuration |
+Run the tests on the actual target operating systems. A passing test suite does not replace end-to-end monitoring tests on real files and directories.
+🔒 Security Considerations and Limitations
+- The dashboard is intended for local access and uses 127.0.0.1 in the documented setup.
+- Only explicitly configured paths should be monitored.
+- SHA-256 is used for file integrity verification.
+- Trusted baselines are compared with the current file state.
+- Access to protected operating-system paths may require additional permissions.
+- Database and configuration file protection depends on operating-system permissions.
+- Monitoring errors, inaccessible files, and incomplete scans should be reviewed.
+- Do not assume that a detected change is malicious without investigating its context.
+Security limitation: FileGuard FIM is a local monitoring application. An attacker with sufficient privileges on the same system may be able to tamper with the application, its configuration, or its stored records. It is not a replacement for a hardened enterprise endpoint security platform or a centrally managed SIEM/EDR solution.
 
----
-
-## 🚨 Alert Severity Levels
-
-| Severity | Description |
-|---|---|
-| CRITICAL | Changes to configured sensitive or protected files |
-| HIGH | Important configuration or executable file changes |
-| MEDIUM | Changes to monitored application files |
-| LOW | New files or directories |
-| INFO | Monitoring and scan status notifications |
-
-Alert severity depends on configured rules and monitored paths. A file modification does not automatically indicate malicious activity.
-
----
-
-## 🧪 Testing
-
-Run the test suite:
-
-```bash
-pytest -v
-```
-
-The project includes tests for:
-
-- SHA-256 hashing.
-- Filesystem monitoring.
-- Scanner functionality.
-- Baseline management.
-- Event processing.
-- Reconciliation.
-- Alert generation.
-- API functionality.
-
-Run tests on the actual target operating systems before claiming cross-platform compatibility.
-
----
-
-## 🔒 Security Considerations
-
-- The dashboard binds to localhost by default.
-- Monitoring paths are explicitly configured.
-- SHA-256 is used for integrity verification.
-- Trusted baselines are maintained separately from current inventory.
-- Symbolic links are not followed by default.
-- Monitoring errors and incomplete scans should be recorded.
-- Local database and configuration protection depend on operating-system permissions.
-
-**Security limitation:** FileGuard FIM is a local monitoring application. An attacker with sufficient privileges over the same system may be able to tamper with the monitoring application or its stored records. It is not a replacement for a hardened enterprise endpoint security platform.
-
----
-
-## 🗺️ Development Roadmap
-
-- [x] Modular Python architecture.
-- [x] SHA-256 hashing engine.
-- [x] Baseline management.
-- [x] Watchdog monitoring integration.
-- [x] Periodic reconciliation.
-- [x] Event processing.
-- [x] Alert generation.
-- [x] SQLite persistence.
-- [x] Flask dashboard.
-- [ ] Verified Windows release testing.
-- [ ] Verified Kali Linux release testing.
-- [ ] Performance and reliability benchmarking.
-- [ ] Packaged release distribution.
-
----
-
-## 👨‍💻 Developer
-
-**Isha Sonaria**
+👨‍💻 Developer
+Isha Sonaria
 
 Cybersecurity | Blue Team | SOC | Python Development
 
-GitHub: https://github.com/ishasonaria568-prog
-
----
-
-## 📄 License
-
+GitHub: ishasonaria568-prog
+📄 License
 Copyright (c) 2026 Isha Sonaria.
 
-See the [LICENSE](LICENSE) file for licensing terms.
-
----
-
-**FileGuard FIM — Monitor. Detect. Protect.**
+See the LICENSE file for licensing terms.
